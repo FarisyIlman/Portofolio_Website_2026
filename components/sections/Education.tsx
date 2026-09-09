@@ -131,7 +131,7 @@ export function Education() {
                 </li>
                 <li className="flex items-center justify-between">
                   <span style={{ color: 'var(--color-signal-muted)' }}>Core lab work:</span>
-                  <span style={{ color: 'var(--color-signal-white)' }}>ML Benchmarking &amp; Wazuh SIEM</span>
+                  <span style={{ color: 'var(--color-signal-white)' }}>ML Benchmarking and Wazuh SIEM</span>
                 </li>
               </ul>
             </div>

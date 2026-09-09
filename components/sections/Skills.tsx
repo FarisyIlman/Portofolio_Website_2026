@@ -84,10 +84,10 @@ export function Skills() {
                   className="panel-flat p-4 rounded-2xl flex flex-col items-center justify-center text-center group transition-all duration-300"
                 >
                   <div
-                    className="w-12 h-12 mb-3 rounded-xl border flex items-center justify-center group-hover:scale-110 transition-all duration-300"
+                    className="w-12 h-12 mb-3 rounded-xl border flex items-center justify-center group-hover:scale-110 transition-all duration-300 text-[var(--color-trace-copper)]"
                     style={{ backgroundColor: 'rgba(255,255,255,0.04)', borderColor: 'rgba(255,255,255,0.05)' }}
                   >
-                    <SkillLogo className="w-6 h-6 transition-colors duration-300" style={{ color: 'var(--color-trace-copper)' }} />
+                    <SkillLogo className="w-6 h-6 transition-colors duration-300" />
                   </div>
 
                   <h3
