@@ -1,24 +1,42 @@
 @import "tailwindcss";
 
 @theme {
+  /* Base surfaces */
   --color-cyber-dark: #020617;
   --color-slate-matte: #0f172a;
-  --color-prestige-dark: #450a0a;
-  --color-ambition-glow: #7c2d12;
+
+  /* Single deliberate accent family — copper/amber, evokes circuit trace & oscilloscope,
+     not the default cyan/purple gradient. Reuses your existing warm hue instead of adding a new one. */
+  --color-trace-copper: #c2703d;
+  --color-trace-copper-dim: #7c2d12;   /* was ambition-glow */
+  --color-trace-copper-deep: #450a0a;  /* was prestige-dark */
+
+  /* Supporting neutral for text */
+  --color-signal-white: #f1f0ec;
+  --color-signal-muted: #8b8f99;
+
+  /* Fonts injected by next/font in layout.tsx — fallbacks kept for safety */
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     background-color: var(--color-cyber-dark);
-    color: #f8fafc;
-    font-family: system-ui, -apple-system, sans-serif;
+    color: var(--color-signal-white);
+    font-family: var(--font-display);
     overflow-x: hidden;
   }
 
   body {
     overflow-x: hidden;
     position: relative;
+  }
+
+  /* Data/technical labels, timestamps, tags — use mono deliberately, not decoratively */
+  code, .font-technical {
+    font-family: var(--font-mono);
   }
 
   ::-webkit-scrollbar {
@@ -33,20 +51,39 @@
     transition: background 0.3s ease;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #334155;
+    background: var(--color-trace-copper-dim);
+  }
+
+  /* Safety net for CSS-level transitions/animations. This does NOT cover
+     Framer Motion's whileInView/scroll-linked animations — those need
+     useReducedMotion() wired in per-component (see Hero.tsx, Experience.tsx). */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
-.glass-panel {
-  background: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
+/* Use sparingly — one hero element, not every card */
 .glass-premium {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+  background: linear-gradient(135deg, rgba(194, 112, 61, 0.06) 0%, rgba(255, 255, 255, 0.01) 100%);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(194, 112, 61, 0.15);
+}
+
+/* Secondary surface — flatter, for repeated content (cards, list items) */
+.panel-flat {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Circuit-trace divider — use where content genuinely has a connection/flow,
+   e.g. timeline entries, pipeline steps. Not decorative on every section. */
+.trace-line {
+  background: linear-gradient(90deg, transparent, var(--color-trace-copper-dim) 20%, var(--color-trace-copper-dim) 80%, transparent);
+  height: 1px;
 }

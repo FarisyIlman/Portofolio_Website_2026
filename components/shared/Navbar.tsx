@@ -25,8 +25,7 @@ export function Navbar() {
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    
-    // Intersection Observer to highlight active section in navbar
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
@@ -49,8 +48,7 @@ export function Navbar() {
   }, []);
 
   const handleDownloadCV = () => {
-    // Point this to your actual CV file inside the /public directory
-    const cvUrl = '/cv.pdf'; 
+    const cvUrl = '/cv.pdf';
     const link = document.createElement('a');
     link.href = cvUrl;
     link.download = 'Farisy_Ilman_CV.pdf';
@@ -64,18 +62,26 @@ export function Navbar() {
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
+      style={
         isScrolled
-          ? 'py-4 bg-slate-950/80 backdrop-blur-md border-b border-white/10 shadow-xl'
-          : 'py-6 bg-transparent'
-      }`}
+          ? {
+              paddingTop: '1rem',
+              paddingBottom: '1rem',
+              backgroundColor: 'rgba(2,6,23,0.8)',
+              backdropFilter: 'blur(12px)',
+              borderBottom: '1px solid rgba(255,255,255,0.1)',
+              boxShadow: '0 10px 30px rgba(0,0,0,0.3)',
+            }
+          : { paddingTop: '1.5rem', paddingBottom: '1.5rem', backgroundColor: 'transparent' }
+      }
     >
       <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
-        <a href="#hero" className="text-2xl font-bold tracking-tighter text-white">
-          Farisy<span className="text-cyan-400">.</span>
+        <a href="#hero" className="font-display text-2xl font-bold tracking-tight" style={{ color: 'var(--color-signal-white)' }}>
+          Farisy<span style={{ color: 'var(--color-trace-copper)' }}>.</span>
         </a>
 
-        {/* Desktop Navigation Links */}
+        {/* Desktop nav */}
         <nav className="hidden md:flex items-center gap-4 lg:gap-7">
           {NAV_LINKS.map((link) => {
             const isCurrent = activeId === link.id;
@@ -83,49 +89,56 @@ export function Navbar() {
               <a
                 key={link.name}
                 href={link.href}
-                className={`text-xs font-mono font-bold tracking-wider uppercase transition-colors relative py-1 ${
-                  isCurrent ? 'text-cyan-400' : 'text-slate-400 hover:text-slate-200'
-                }`}
+                className="font-technical text-xs font-bold tracking-wide transition-colors relative py-1"
+                style={{ color: isCurrent ? 'var(--color-trace-copper)' : 'var(--color-signal-muted)' }}
               >
                 {link.name}
                 {isCurrent && (
-                  <motion.span 
-                    layoutId="activeNavIndicator" 
-                    className="absolute bottom-0 left-0 right-0 h-0.5 bg-cyan-400 rounded-full"
+                  <motion.span
+                    layoutId="activeNavIndicator"
+                    className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full"
+                    style={{ backgroundColor: 'var(--color-trace-copper)' }}
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                   />
                 )}
               </a>
             );
           })}
-          
-          <button 
+
+          <button
             onClick={handleDownloadCV}
-            className="px-4 py-2 text-xs font-mono font-bold text-slate-950 bg-cyan-400 rounded-full hover:bg-cyan-300 transition-all shadow-[0_0_15px_rgba(34,211,238,0.3)] flex items-center gap-1.5"
+            className="font-technical px-4 py-2 text-xs font-bold rounded-full transition-all flex items-center gap-1.5"
+            style={{
+              color: 'var(--color-cyber-dark)',
+              backgroundColor: 'var(--color-trace-copper)',
+              boxShadow: '0 0 15px rgba(194,112,61,0.25)',
+            }}
           >
             <span>Download CV</span>
             <Download className="w-3.5 h-3.5" />
           </button>
         </nav>
 
-        {/* Mobile Hamburger Toggle Button */}
+        {/* Mobile toggle */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 text-slate-300 hover:text-white"
+          className="md:hidden p-2"
+          style={{ color: 'var(--color-signal-white)' }}
           aria-label="Toggle menu"
         >
           {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
       </div>
 
-      {/* Mobile Drawer Overlay */}
+      {/* Mobile drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-slate-950/95 border-b border-white/10 backdrop-blur-xl overflow-hidden px-6 py-6"
+            className="md:hidden overflow-hidden px-6 py-6 border-b"
+            style={{ backgroundColor: 'rgba(2,6,23,0.95)', borderColor: 'rgba(255,255,255,0.1)', backdropFilter: 'blur(20px)' }}
           >
             <div className="flex flex-col gap-3">
               {NAV_LINKS.map((link) => (
@@ -133,19 +146,22 @@ export function Navbar() {
                   key={link.name}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`text-sm font-mono font-bold uppercase tracking-wider py-2 border-b border-white/5 ${
-                    activeId === link.id ? 'text-cyan-400' : 'text-slate-300'
-                  }`}
+                  className="font-technical text-sm font-bold tracking-wide py-2 border-b"
+                  style={{
+                    color: activeId === link.id ? 'var(--color-trace-copper)' : 'var(--color-signal-white)',
+                    borderColor: 'rgba(255,255,255,0.05)',
+                  }}
                 >
                   {link.name}
                 </a>
               ))}
-              <button 
+              <button
                 onClick={() => {
                   setMobileMenuOpen(false);
                   handleDownloadCV();
                 }}
-                className="mt-3 w-full py-3 text-xs font-mono font-bold text-slate-950 bg-cyan-400 rounded-xl hover:bg-cyan-300 transition-all flex items-center justify-center gap-2"
+                className="font-technical mt-3 w-full py-3 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-2"
+                style={{ color: 'var(--color-cyber-dark)', backgroundColor: 'var(--color-trace-copper)' }}
               >
                 <span>Download CV</span>
                 <Download className="w-4 h-4" />

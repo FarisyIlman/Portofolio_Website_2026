@@ -1,8 +1,23 @@
 // src/app/layout.tsx
 import type { Metadata } from 'next';
+import { Space_Grotesk, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { CustomCursor } from '@/components/ui/CustomCursor';
 import { Navbar } from '@/components/shared/Navbar';
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-space-grotesk',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-jetbrains-mono',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: 'Farisy Ilman | Software Architecture & Intelligent Systems Portfolio',
@@ -15,14 +30,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className="antialiased selection:bg-cyan-500/30 selection:text-cyan-200 bg-slate-950 text-slate-100">
+    <html lang="en" className={`scroll-smooth ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
+      <body className="antialiased selection:bg-[var(--color-trace-copper)]/30 selection:text-[var(--color-trace-copper)] bg-[var(--color-cyber-dark)] text-[var(--color-signal-white)]">
         <CustomCursor />
         {/* Global Persistent Navigation */}
-        <Navbar /> 
-        
+        <Navbar />
+
         {/* Main Content Viewport */}
-        <main className="relative min-h-screen overflow-x-hidden">
+        <main className="relative min-h-dvh overflow-x-hidden">
           {children}
         </main>
       </body>
