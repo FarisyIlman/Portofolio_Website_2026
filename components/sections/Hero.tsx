@@ -28,11 +28,10 @@ export function Hero() {
   // who instead see the first role as static text.
   useEffect(() => {
     if (prefersReducedMotion) {
-      setCurrentText(ROLES[0]);
+      if (currentText !== ROLES[0]) setCurrentText(ROLES[0]);
       return;
     }
 
-    let timer: NodeJS.Timeout;
     const fullText = ROLES[roleIndex];
 
     const handleType = () => {
@@ -56,7 +55,7 @@ export function Hero() {
       }
     };
 
-    timer = setTimeout(handleType, typingSpeed);
+    const timer = setTimeout(handleType, typingSpeed);
     return () => clearTimeout(timer);
   }, [currentText, isDeleting, roleIndex, typingSpeed, prefersReducedMotion]);
 
@@ -111,7 +110,7 @@ export function Hero() {
         {/* Dynamic Interactive Typing Subtitle */}
         <motion.div
           variants={itemVariants}
-          className="font-technical h-12 text-xl md:text-3xl font-medium mb-10 flex items-center justify-center gap-2"
+          className="font-technical min-h-12 text-xl md:text-3xl font-medium mb-10 flex flex-wrap items-center justify-center gap-2 text-center px-4"
           style={{ color: 'var(--color-signal-muted)' }}
         >
           <span>I build</span>

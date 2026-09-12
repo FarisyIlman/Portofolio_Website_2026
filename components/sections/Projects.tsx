@@ -47,20 +47,27 @@ export function Projects() {
           </div>
 
           <div className="relative w-full md:w-80">
+            <label htmlFor="project-search" className="sr-only">
+              Search projects
+            </label>
             <Search
               className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4"
               style={{ color: 'var(--color-signal-muted)' }}
             />
             <input
+              id="project-search"
+              name="project-search"
               type="text"
+              autoComplete="off"
               placeholder="Search stack, feature, title..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="font-technical w-full pl-11 pr-4 py-3 text-sm rounded-xl border focus:outline-none transition-all"
+              className="font-technical w-full pl-11 pr-4 py-3 text-sm rounded-xl border focus:outline-none focus-visible:ring-2 transition-all"
               style={{
                 backgroundColor: 'var(--color-cyber-dark)',
                 borderColor: 'rgba(255,255,255,0.1)',
                 color: 'var(--color-signal-white)',
+                outlineColor: 'var(--color-trace-copper)',
               }}
             />
           </div>
@@ -74,15 +81,21 @@ export function Projects() {
               <button
                 key={tag}
                 onClick={() => setSelectedTag(tag)}
-                className="font-technical px-4 py-2 rounded-lg text-xs font-medium transition-all duration-200 border"
+                className="font-technical px-4 py-2 rounded-lg text-xs font-medium transition-all duration-200 border focus:outline-none focus-visible:ring-2"
                 style={
                   isActive
                     ? {
                         backgroundColor: 'rgba(194, 112, 61, 0.1)',
                         color: 'var(--color-trace-copper)',
                         borderColor: 'rgba(194, 112, 61, 0.2)',
+                        outlineColor: 'var(--color-trace-copper)',
                       }
-                    : { backgroundColor: 'transparent', color: 'var(--color-signal-muted)', borderColor: 'transparent' }
+                    : {
+                        backgroundColor: 'transparent',
+                        color: 'var(--color-signal-muted)',
+                        borderColor: 'transparent',
+                        outlineColor: 'var(--color-trace-copper)',
+                      }
                 }
               >
                 {tag}
@@ -98,7 +111,7 @@ export function Projects() {
               const targetUrl = project.liveUrl || project.githubUrl;
 
               return (
-                <motion.div
+                <motion.article
                   key={project.slug}
                   layout
                   initial={{ opacity: 0, scale: prefersReducedMotion ? 1 : 0.95 }}
@@ -107,15 +120,7 @@ export function Projects() {
                   transition={{ duration: prefersReducedMotion ? 0.15 : 0.6, ease: [0.16, 1, 0.3, 1] }}
                   className="panel-flat rounded-2xl flex flex-col justify-between group transition-all duration-300 relative overflow-hidden"
                 >
-                  <a
-                    href={targetUrl || '#'}
-                    target={targetUrl ? '_blank' : '_self'}
-                    rel="noreferrer"
-                    className={`p-8 flex flex-col justify-between h-full ${targetUrl ? 'cursor-pointer' : 'cursor-default'}`}
-                    onClick={(e) => {
-                      if (!targetUrl) e.preventDefault();
-                    }}
-                  >
+                  <div className="p-8 flex flex-col justify-between h-full">
                     <div>
                       <div className="flex items-center justify-between mb-6">
                         <span
@@ -132,7 +137,23 @@ export function Projects() {
                       </div>
 
                       <h3 className="text-xl font-bold mb-3" style={{ color: 'var(--color-signal-white)' }}>
-                        {project.title}
+                        {targetUrl ? (
+                          <a
+                            href={targetUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="focus-visible:outline-none focus-visible:ring-2 rounded"
+                            style={{ outlineColor: 'var(--color-trace-copper)' }}
+                          >
+                            {/* Stretched link: covers the whole card so the card is clickable,
+                                while Source/Live below remain separate real, focusable links
+                                instead of nested interactive elements. */}
+                            <span className="absolute inset-0 z-0" aria-hidden="true" />
+                            {project.title}
+                          </a>
+                        ) : (
+                          project.title
+                        )}
                       </h3>
 
                       <p className="text-sm leading-relaxed mb-6" style={{ color: 'var(--color-signal-muted)' }}>
@@ -178,42 +199,36 @@ export function Projects() {
 
                       <div className="flex items-center gap-4 border-t pt-4" style={{ borderColor: 'rgba(255,255,255,0.05)' }}>
                         {project.githubUrl && (
-                          <span
-                            role="button"
-                            tabIndex={0}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              window.open(project.githubUrl, '_blank', 'noopener,noreferrer');
-                            }}
-                            className="font-technical text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer z-10"
-                            style={{ color: 'var(--color-signal-muted)' }}
+                          <a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-technical text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer relative z-10 focus-visible:outline-none focus-visible:ring-2 rounded"
+                            style={{ color: 'var(--color-signal-muted)', outlineColor: 'var(--color-trace-copper)' }}
                           >
                             <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                               <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
                               <path d="M9 18c-4.51 2-5-2-7-2" />
                             </svg>
                             <span>Source</span>
-                          </span>
+                          </a>
                         )}
                         {project.liveUrl && (
-                          <span
-                            role="button"
-                            tabIndex={0}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              window.open(project.liveUrl, '_blank', 'noopener,noreferrer');
-                            }}
-                            className="font-technical text-xs font-bold flex items-center gap-1.5 transition-colors ml-auto cursor-pointer z-10"
-                            style={{ color: 'var(--color-trace-copper)' }}
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-technical text-xs font-bold flex items-center gap-1.5 transition-colors ml-auto relative z-10 focus-visible:outline-none focus-visible:ring-2 rounded"
+                            style={{ color: 'var(--color-trace-copper)', outlineColor: 'var(--color-trace-copper)' }}
                           >
                             <span>Live</span>
                             <ExternalLink className="w-3.5 h-3.5" />
-                          </span>
+                          </a>
                         )}
                       </div>
                     </div>
-                  </a>
-                </motion.div>
+                  </div>
+                </motion.article>
               );
             })}
           </AnimatePresence>
