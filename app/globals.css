@@ -80,6 +80,17 @@
   }
 }
 
+/* Blinking caret for the Hero typing effect. Automatically respects reduced-motion
+   via the global @media (prefers-reduced-motion: reduce) override above, which
+   forces animation-duration to ~0 for every element including this one. */
+@keyframes caret-blink {
+  0%, 45% { border-color: transparent; }
+  46%, 100% { border-color: currentColor; }
+}
+.animate-caret {
+  animation: caret-blink 1s step-end infinite;
+}
+
 /* Use sparingly — one hero element, not every card */
 .glass-premium {
   background: linear-gradient(135deg, rgba(194, 112, 61, 0.06) 0%, rgba(255, 255, 255, 0.01) 100%);

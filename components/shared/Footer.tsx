@@ -2,29 +2,48 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Mail, ArrowUp, Send, Terminal, CheckCircle } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { Mail, ArrowUp, Send, Terminal, CheckCircle, AlertCircle } from 'lucide-react';
 
 export function Footer() {
+  const prefersReducedMotion = useReducedMotion();
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState('');
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
 
     setStatus('sending');
+    setErrorMessage('');
 
-    // Simulating form submission
-    setTimeout(() => {
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        setStatus('error');
+        setErrorMessage(data.error || 'Something went wrong. Please try again.');
+        return;
+      }
+
       setStatus('sent');
       setFormData({ name: '', email: '', message: '' });
       setTimeout(() => setStatus('idle'), 4000);
-    }, 1000);
+    } catch {
+      setStatus('error');
+      setErrorMessage('Network error — please check your connection and try again.');
+    }
   };
 
   return (
@@ -139,13 +158,15 @@ export function Footer() {
               </div>
 
               <motion.button
-                whileTap={{ scale: 0.98 }}
+                whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
                 type="submit"
-                disabled={status !== 'idle'}
+                disabled={status === 'sending' || status === 'sent'}
                 className="font-technical w-full py-3.5 px-6 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2"
                 style={
                   status === 'sent'
                     ? { backgroundColor: '#10b981', color: 'var(--color-cyber-dark)' }
+                    : status === 'error'
+                    ? { backgroundColor: '#ef4444', color: 'var(--color-signal-white)' }
                     : {
                         backgroundColor: 'var(--color-trace-copper)',
                         color: 'var(--color-cyber-dark)',
@@ -160,6 +181,12 @@ export function Footer() {
                     <CheckCircle className="w-3.5 h-3.5" />
                   </>
                 )}
+                {status === 'error' && (
+                  <>
+                    <span>Try Again</span>
+                    <AlertCircle className="w-3.5 h-3.5" />
+                  </>
+                )}
                 {status === 'idle' && (
                   <>
                     <span>Send Message</span>
@@ -167,6 +194,17 @@ export function Footer() {
                   </>
                 )}
               </motion.button>
+
+              {/* Screen-reader + visual announcement of submission result.
+                  aria-live="polite" means assistive tech announces this without
+                  interrupting whatever the user is currently doing. */}
+              <div aria-live="polite" className="min-h-[1.25rem]">
+                {status === 'error' && errorMessage && (
+                  <p className="text-xs mt-1" style={{ color: '#f87171' }}>
+                    {errorMessage}
+                  </p>
+                )}
+              </div>
             </form>
           </div>
         </div>

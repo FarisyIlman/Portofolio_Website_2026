@@ -20,27 +20,68 @@ export function Navbar() {
   const prefersReducedMotion = useReducedMotion();
   const mobileToggleRef = useRef<HTMLButtonElement>(null);
   const firstMobileLinkRef = useRef<HTMLAnchorElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeId, setActiveId] = useState('hero');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Focus management for the mobile drawer: move focus into it on open (first link),
-  // close on Escape, and return focus to the toggle button on close so keyboard users
-  // aren't dropped back at the top of the page.
+  // Focus management for the mobile drawer:
+  // - move focus into it on open (first link)
+  // - Escape closes it and returns focus to the toggle button
+  // - Tab is trapped inside the drawer while it's open (wraps from last to first
+  //   focusable element and back), so keyboard focus can't escape into the page
+  //   content sitting behind it
+  // - clicking outside the drawer closes it
   useEffect(() => {
     if (!mobileMenuOpen) return;
 
     firstMobileLinkRef.current?.focus();
 
+    const getFocusable = () =>
+      Array.from(
+        drawerRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])') ?? []
+      );
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMobileMenuOpen(false);
         mobileToggleRef.current?.focus();
+        return;
+      }
+
+      if (e.key === 'Tab') {
+        const focusable = getFocusable();
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        drawerRef.current &&
+        !drawerRef.current.contains(e.target as Node) &&
+        mobileToggleRef.current &&
+        !mobileToggleRef.current.contains(e.target as Node)
+      ) {
+        setMobileMenuOpen(false);
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
   }, [mobileMenuOpen]);
 
   useEffect(() => {
@@ -106,7 +147,7 @@ export function Navbar() {
         </a>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-4 lg:gap-7">
+        <nav className="hidden lg:flex items-center gap-4 lg:gap-6">
           {NAV_LINKS.map((link) => {
             const isCurrent = activeId === link.id;
             return (
@@ -122,7 +163,7 @@ export function Navbar() {
                     layoutId="activeNavIndicator"
                     className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full"
                     style={{ backgroundColor: 'var(--color-trace-copper)' }}
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    transition={prefersReducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 30 }}
                   />
                 )}
               </a>
@@ -147,7 +188,7 @@ export function Navbar() {
         <button
           ref={mobileToggleRef}
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 focus:outline-none focus-visible:ring-2"
+          className="lg:hidden p-2 focus:outline-none focus-visible:ring-2"
           style={{ color: 'var(--color-signal-white)', outlineColor: 'var(--color-trace-copper)' }}
           aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={mobileMenuOpen}
@@ -161,12 +202,13 @@ export function Navbar() {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
+            ref={drawerRef}
             id="mobile-nav-menu"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: prefersReducedMotion ? 0.01 : 0.3 }}
-            className="md:hidden overflow-hidden px-6 py-6 border-b"
+            className="lg:hidden overflow-hidden px-6 py-6 border-b"
             style={{ backgroundColor: 'rgba(2,6,23,0.95)', borderColor: 'rgba(255,255,255,0.1)', backdropFilter: 'blur(20px)' }}
           >
             <div className="flex flex-col gap-3">
