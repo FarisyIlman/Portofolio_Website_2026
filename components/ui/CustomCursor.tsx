@@ -1,12 +1,10 @@
 // components/ui/CustomCursor.tsx
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 
 export function CustomCursor() {
-  const [isVisible, setIsVisible] = useState(false);
-
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
 
@@ -20,10 +18,11 @@ export function CustomCursor() {
   const cursorYSpringCore = useSpring(cursorY, coreConfig);
 
   useEffect(() => {
+    // No setState here — on touch devices this just returns, and the cursor
+    // elements stay parked at their initial off-screen (-100, -100) position,
+    // so there's nothing to visually show and no extra render needed.
     const hasMouse = window.matchMedia('(pointer: fine)').matches;
     if (!hasMouse) return;
-
-    setIsVisible(true);
 
     const moveCursor = (e: MouseEvent) => {
       cursorX.set(e.clientX - 16);
@@ -35,8 +34,6 @@ export function CustomCursor() {
       window.removeEventListener('mousemove', moveCursor);
     };
   }, [cursorX, cursorY]);
-
-  if (!isVisible) return null;
 
   return (
     <>

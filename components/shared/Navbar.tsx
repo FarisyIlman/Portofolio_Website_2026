@@ -1,8 +1,8 @@
 // components/shared/Navbar.tsx
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Menu, X, Download } from 'lucide-react';
 
 const NAV_LINKS = [
@@ -10,14 +10,38 @@ const NAV_LINKS = [
   { name: 'Skills', href: '#skills', id: 'skills' },
   { name: 'Projects', href: '#projects', id: 'projects' },
   { name: 'Education', href: '#education', id: 'education' },
+  { name: 'Work', href: '#work', id: 'work' },
   { name: 'Experience', href: '#experience', id: 'experience' },
   { name: 'Vision', href: '#vision', id: 'vision' },
+  { name: 'Ambitions', href: '#ambitions', id: 'ambitions' },
 ];
 
 export function Navbar() {
+  const prefersReducedMotion = useReducedMotion();
+  const mobileToggleRef = useRef<HTMLButtonElement>(null);
+  const firstMobileLinkRef = useRef<HTMLAnchorElement>(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeId, setActiveId] = useState('hero');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  // Focus management for the mobile drawer: move focus into it on open (first link),
+  // close on Escape, and return focus to the toggle button on close so keyboard users
+  // aren't dropped back at the top of the page.
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    firstMobileLinkRef.current?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+        mobileToggleRef.current?.focus();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -35,7 +59,7 @@ export function Navbar() {
       { rootMargin: '-30% 0px -40% 0px' }
     );
 
-    const sectionIds = ['hero', 'about', 'skills', 'projects', 'education', 'experience', 'vision'];
+    const sectionIds = ['hero', 'about', 'skills', 'projects', 'education', 'work', 'experience', 'vision', 'ambitions'];
     sectionIds.forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
@@ -59,9 +83,9 @@ export function Navbar() {
 
   return (
     <motion.header
-      initial={{ y: -100, opacity: 0 }}
+      initial={{ y: prefersReducedMotion ? 0 : -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: prefersReducedMotion ? 0.2 : 0.8, ease: [0.16, 1, 0.3, 1] }}
       className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
       style={
         isScrolled
@@ -121,10 +145,13 @@ export function Navbar() {
 
         {/* Mobile toggle */}
         <button
+          ref={mobileToggleRef}
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2"
-          style={{ color: 'var(--color-signal-white)' }}
-          aria-label="Toggle menu"
+          className="md:hidden p-2 focus:outline-none focus-visible:ring-2"
+          style={{ color: 'var(--color-signal-white)', outlineColor: 'var(--color-trace-copper)' }}
+          aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-nav-menu"
         >
           {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
@@ -134,16 +161,19 @@ export function Navbar() {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
+            id="mobile-nav-menu"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: prefersReducedMotion ? 0.01 : 0.3 }}
             className="md:hidden overflow-hidden px-6 py-6 border-b"
             style={{ backgroundColor: 'rgba(2,6,23,0.95)', borderColor: 'rgba(255,255,255,0.1)', backdropFilter: 'blur(20px)' }}
           >
             <div className="flex flex-col gap-3">
-              {NAV_LINKS.map((link) => (
+              {NAV_LINKS.map((link, index) => (
                 <a
                   key={link.name}
+                  ref={index === 0 ? firstMobileLinkRef : undefined}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
                   className="font-technical text-sm font-bold tracking-wide py-2 border-b"

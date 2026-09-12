@@ -11,7 +11,6 @@ import {
   SiCplusplus,
   SiC,
   SiHtml5,
-  SiCss,
   
   // Frontend
   SiNextdotjs,

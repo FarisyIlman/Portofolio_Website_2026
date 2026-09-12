@@ -20,8 +20,26 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://your-domain.example'), // TODO: replace with your real deployed domain
   title: 'Farisy Ilman | Software Architecture & Intelligent Systems Portfolio',
-  description: 'Production-grade personal digital showcase highlighting advanced full-stack architectures, intelligent system solutions, and executive organization leadership.',
+  description:
+    'Production-grade personal digital showcase highlighting advanced full-stack architectures, intelligent system solutions, and executive organization leadership.',
+  openGraph: {
+    title: 'Farisy Ilman | Software Architecture & Intelligent Systems Portfolio',
+    description:
+      'Full-stack systems, machine learning, and secure engineering — Farisy Ilman\'s portfolio.',
+    type: 'website',
+    locale: 'en_US',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Farisy Ilman | Portfolio',
+    description: 'Full-stack systems, machine learning, and secure engineering.',
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({

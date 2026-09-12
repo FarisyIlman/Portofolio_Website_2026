@@ -92,40 +92,57 @@ export function Footer() {
           <div className="lg:col-span-7 panel-flat rounded-3xl p-6 md:p-8">
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <input
-                  type="text"
+                <div>
+                  <label htmlFor="contact-name" className="sr-only">Your name</label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    required
+                    autoComplete="name"
+                    placeholder="Your name"
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    className="font-technical w-full rounded-xl px-4 py-3 text-sm focus:outline-none focus-visible:ring-2 transition-colors border"
+                    style={{ backgroundColor: 'var(--color-cyber-dark)', borderColor: 'rgba(255,255,255,0.05)', color: 'var(--color-signal-white)', outlineColor: 'var(--color-trace-copper)' }}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="contact-email" className="sr-only">Your email</label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    placeholder="Your email"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    className="font-technical w-full rounded-xl px-4 py-3 text-sm focus:outline-none focus-visible:ring-2 transition-colors border"
+                    style={{ backgroundColor: 'var(--color-cyber-dark)', borderColor: 'rgba(255,255,255,0.05)', color: 'var(--color-signal-white)', outlineColor: 'var(--color-trace-copper)' }}
+                  />
+                </div>
+              </div>
+              <div>
+                <label htmlFor="contact-message" className="sr-only">Your message</label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows={4}
                   required
-                  placeholder="Your name"
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="font-technical w-full rounded-xl px-4 py-3 text-sm focus:outline-none transition-colors border"
-                  style={{ backgroundColor: 'var(--color-cyber-dark)', borderColor: 'rgba(255,255,255,0.05)', color: 'var(--color-signal-white)' }}
-                />
-                <input
-                  type="email"
-                  required
-                  placeholder="Your email"
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="font-technical w-full rounded-xl px-4 py-3 text-sm focus:outline-none transition-colors border"
-                  style={{ backgroundColor: 'var(--color-cyber-dark)', borderColor: 'rgba(255,255,255,0.05)', color: 'var(--color-signal-white)' }}
+                  placeholder="What are you looking to build?"
+                  value={formData.message}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  className="font-technical w-full rounded-xl px-4 py-3 text-sm focus:outline-none focus-visible:ring-2 transition-colors resize-none border"
+                  style={{ backgroundColor: 'var(--color-cyber-dark)', borderColor: 'rgba(255,255,255,0.05)', color: 'var(--color-signal-white)', outlineColor: 'var(--color-trace-copper)' }}
                 />
               </div>
-              <textarea
-                rows={4}
-                required
-                placeholder="What are you looking to build?"
-                value={formData.message}
-                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                className="font-technical w-full rounded-xl px-4 py-3 text-sm focus:outline-none transition-colors resize-none border"
-                style={{ backgroundColor: 'var(--color-cyber-dark)', borderColor: 'rgba(255,255,255,0.05)', color: 'var(--color-signal-white)' }}
-              />
 
               <motion.button
                 whileTap={{ scale: 0.98 }}
                 type="submit"
                 disabled={status !== 'idle'}
-                className="font-technical w-full py-3.5 px-6 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2"
+                className="font-technical w-full py-3.5 px-6 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2"
                 style={
                   status === 'sent'
                     ? { backgroundColor: '#10b981', color: 'var(--color-cyber-dark)' }
@@ -171,8 +188,10 @@ export function Footer() {
             <a href="#skills" className="transition-colors hover:opacity-80">Skills</a>
             <a href="#projects" className="transition-colors hover:opacity-80">Projects</a>
             <a href="#education" className="transition-colors hover:opacity-80">Education</a>
+            <a href="#work" className="transition-colors hover:opacity-80">Work</a>
             <a href="#experience" className="transition-colors hover:opacity-80">Experience</a>
             <a href="#vision" className="transition-colors hover:opacity-80">Vision</a>
+            <a href="#ambitions" className="transition-colors hover:opacity-80">Ambitions</a>
           </div>
 
           <button

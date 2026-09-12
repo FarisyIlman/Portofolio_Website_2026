@@ -34,6 +34,19 @@
     position: relative;
   }
 
+  /* Prevent the fixed Navbar from covering section headings when jumping via anchor links */
+  section[id], footer[id] {
+    scroll-margin-top: 88px;
+  }
+
+  /* Shared focus-visible treatment for every interactive element on the site.
+     Elements also carry focus:outline-none + focus-visible:ring-2 for the Tailwind
+     ring utility to layer on top where a per-element ring color is set inline. */
+  :focus-visible {
+    outline: 2px solid var(--color-trace-copper);
+    outline-offset: 2px;
+  }
+
   /* Data/technical labels, timestamps, tags — use mono deliberately, not decoratively */
   code, .font-technical {
     font-family: var(--font-mono);

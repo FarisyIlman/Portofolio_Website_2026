@@ -5,19 +5,19 @@ import { motion, Variants, useScroll, useSpring, useTransform, useReducedMotion 
 import { Briefcase, Calendar, CheckCircle2, Sparkles } from 'lucide-react';
 import { TIMELINE_DATA } from '@/data/portfolioData';
 
-export function Experience() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = useReducedMotion();
-
-  const experiences = TIMELINE_DATA.filter((item) => item.type !== 'education');
-
+// Scroll-linked line + traveling marker, isolated in its own component so the
+// useScroll/useSpring/useTransform subscription is only created when this
+// component actually mounts. The parent conditionally renders this vs. a static
+// line based on prefersReducedMotion, which — unlike an if-check inside a single
+// component — genuinely avoids creating the scroll listener/spring at all for
+// reduced-motion users (Rules of Hooks means you can't conditionally skip a hook
+// call inside one component, but you *can* conditionally mount a whole component).
+function ScrollLinkedTimelineIndicator({ containerRef }: { containerRef: React.RefObject<HTMLDivElement | null> }) {
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start 60%', 'end 80%'],
   });
 
-  // Spring recalculates on every scroll frame — this is the most expensive animation
-  // on the page. Reduced-motion users get a plain static value instead: no per-frame work.
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 100,
     damping: 30,
@@ -26,6 +26,45 @@ export function Experience() {
 
   const lineScaleY = useTransform(smoothProgress, [0, 1], ['0%', '100%']);
   const starTop = useTransform(smoothProgress, [0, 1], ['0%', '100%']);
+
+  return (
+    <>
+      <motion.div
+        style={{ height: lineScaleY, backgroundColor: 'var(--color-trace-copper)' }}
+        className="absolute left-4 md:left-1/2 top-0 w-[2px] -translate-x-1/2 origin-top z-10 shadow-[0_0_12px_rgba(194,112,61,0.6)]"
+      />
+      <motion.div
+        style={{ top: starTop }}
+        className="absolute left-4 md:left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-30 transition-transform duration-75"
+      >
+        <div
+          className="absolute left-1/2 bottom-1/2 w-[2px] h-20 -translate-x-1/2"
+          style={{ background: 'linear-gradient(to top, var(--color-trace-copper), transparent)' }}
+        />
+        <div
+          className="relative w-7 h-7 rounded-full border flex items-center justify-center"
+          style={{
+            backgroundColor: 'var(--color-cyber-dark)',
+            borderColor: 'var(--color-trace-copper)',
+            boxShadow: '0 0 18px rgba(194,112,61,0.6)',
+          }}
+        >
+          <Sparkles className="w-3.5 h-3.5 animate-pulse" style={{ color: 'var(--color-trace-copper)' }} />
+          <span
+            className="absolute inset-0 rounded-full animate-ping"
+            style={{ backgroundColor: 'rgba(194,112,61,0.25)' }}
+          />
+        </div>
+      </motion.div>
+    </>
+  );
+}
+
+export function Experience() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+
+  const experiences = TIMELINE_DATA.filter((item) => item.type !== 'education');
 
   const fadeUpVariants: Variants = {
     hidden: { opacity: 0, y: prefersReducedMotion ? 0 : 30 },
@@ -61,45 +100,22 @@ export function Experience() {
         </motion.div>
 
         <div ref={containerRef} className="relative space-y-16">
-          {/* Base timeline line */}
+          {/* Base timeline line — always present, static */}
           <div
             className="absolute left-4 md:left-1/2 top-0 bottom-0 w-[2px] -translate-x-1/2"
             style={{ backgroundColor: 'rgba(255,255,255,0.1)' }}
           />
 
-          {/* Active glow line following scroll */}
-          <motion.div
-            style={{ height: lineScaleY, backgroundColor: 'var(--color-trace-copper)' }}
-            className="absolute left-4 md:left-1/2 top-0 w-[2px] -translate-x-1/2 origin-top z-10 shadow-[0_0_12px_rgba(194,112,61,0.6)]"
-          />
-
-          {/* Traveling marker — decorative only, skipped entirely for reduced-motion users
-              (the underlying spring keeps computing per-frame even if just visually hidden,
-              so it's removed from the tree rather than hidden with CSS) */}
-          {!prefersReducedMotion && (
-            <motion.div
-              style={{ top: starTop }}
-              className="absolute left-4 md:left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-30 transition-transform duration-75"
-            >
-              <div
-                className="absolute left-1/2 bottom-1/2 w-[2px] h-20 -translate-x-1/2"
-                style={{ background: 'linear-gradient(to top, var(--color-trace-copper), transparent)' }}
-              />
-              <div
-                className="relative w-7 h-7 rounded-full border flex items-center justify-center"
-                style={{
-                  backgroundColor: 'var(--color-cyber-dark)',
-                  borderColor: 'var(--color-trace-copper)',
-                  boxShadow: '0 0 18px rgba(194,112,61,0.6)',
-                }}
-              >
-                <Sparkles className="w-3.5 h-3.5 animate-pulse" style={{ color: 'var(--color-trace-copper)' }} />
-                <span
-                  className="absolute inset-0 rounded-full animate-ping"
-                  style={{ backgroundColor: 'rgba(194,112,61,0.25)' }}
-                />
-              </div>
-            </motion.div>
+          {/* Scroll-linked glow + traveling marker: only mounted (and only subscribes
+              to scroll) when the user hasn't requested reduced motion. Reduced-motion
+              users get a plain fully-lit line instead — no scroll listener at all. */}
+          {prefersReducedMotion ? (
+            <div
+              className="absolute left-4 md:left-1/2 top-0 bottom-0 w-[2px] -translate-x-1/2"
+              style={{ backgroundColor: 'var(--color-trace-copper)' }}
+            />
+          ) : (
+            <ScrollLinkedTimelineIndicator containerRef={containerRef} />
           )}
 
           {experiences.map((exp) => (

@@ -47,4 +47,14 @@ export interface TimelineEvent {
 }
 
 // Global UI tracking map for scroll orchestrator background transitions
-export type SectionId = 'hero' | 'about' | 'skills' | 'projects' | 'education' | 'experience' | 'vision' | 'contact';
+export type SectionId =
+  | 'hero'
+  | 'about'
+  | 'skills'
+  | 'projects'
+  | 'education'
+  | 'work'
+  | 'experience'
+  | 'vision'
+  | 'ambitions'
+  | 'contact';

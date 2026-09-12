@@ -24,13 +24,11 @@ export function Hero() {
   const [typingSpeed, setTypingSpeed] = useState(100);
   const prefersReducedMotion = useReducedMotion();
 
-  // Typing Effect Engine for the Dynamic Tagline — skipped entirely for reduced-motion users,
-  // who instead see the first role as static text.
+  // Typing Effect Engine for the Dynamic Tagline — skipped entirely for reduced-motion users.
+  // The reduced-motion branch returns immediately without touching state (previously it called
+  // setCurrentText synchronously inside the effect body, which is what the audit flagged).
   useEffect(() => {
-    if (prefersReducedMotion) {
-      if (currentText !== ROLES[0]) setCurrentText(ROLES[0]);
-      return;
-    }
+    if (prefersReducedMotion) return;
 
     const fullText = ROLES[roleIndex];
 
@@ -58,6 +56,10 @@ export function Hero() {
     const timer = setTimeout(handleType, typingSpeed);
     return () => clearTimeout(timer);
   }, [currentText, isDeleting, roleIndex, typingSpeed, prefersReducedMotion]);
+
+  // Derived, not stored in state — reduced-motion users see the first role statically
+  // without the effect above ever writing to currentText.
+  const displayText = prefersReducedMotion ? ROLES[0] : currentText;
 
   // Single orchestrated entrance — staggered once on load, nothing scattered after.
   // Reduced-motion users get an instant fade instead of the y-slide/stagger sequence.
@@ -118,7 +120,7 @@ export function Hero() {
             className="pr-1 min-w-[20px] border-r-2 animate-caret"
             style={{ color: 'var(--color-trace-copper)', borderColor: 'var(--color-trace-copper)' }}
           >
-            {currentText}
+            {displayText}
           </span>
         </motion.div>
 
