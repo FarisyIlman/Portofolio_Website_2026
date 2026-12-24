@@ -12,9 +12,9 @@ const SPEED = 62; // path units per second
 const START = 250;
 
 const PEOPLE = [
-  { offset: 0, shirt: '#e8743b', trousers: '#6a73ad', skin: '#8d5a3c', hair: '#1d1a2b', lane: 0 },
-  { offset: PATH / 3, shirt: '#2f9e8f', trousers: '#8b6448', skin: '#d9a47a', hair: '#3a2a22', lane: 10 },
-  { offset: (PATH / 3) * 2, shirt: '#a35bd0', trousers: '#8a8378', skin: '#b67c52', hair: '#1d1a2b', lane: -8 },
+  { offset: 0, shirt: '#d98f68', trousers: '#6f7f94', skin: '#8d5a3c', hair: '#1d1a2b', lane: 0 },
+  { offset: PATH / 3, shirt: '#5f9d92', trousers: '#8b6448', skin: '#d9a47a', hair: '#3a2a22', lane: 10 },
+  { offset: (PATH / 3) * 2, shirt: '#9585b8', trousers: '#8a8378', skin: '#b67c52', hair: '#1d1a2b', lane: -8 },
 ];
 
 const reducedMotion = '(prefers-reduced-motion: reduce)';
@@ -81,7 +81,7 @@ export function ReidDemo({ ui }: { ui: Dictionary['reid'] }) {
     <figure ref={root}>
       <div role="img" aria-label={`${ui.alt} ${reid ? ui.onCaption : ui.offCaption}`} className="grid gap-3 sm:grid-cols-2">
         {([0, 1] as const).map((camera) => (
-          <svg key={camera} viewBox={`0 0 ${VIEW.width} ${VIEW.height}`} className="block w-full rounded-2xl" aria-hidden>
+          <svg key={camera} viewBox={`0 0 ${VIEW.width} ${VIEW.height}`} className="block w-full rounded-3xl" aria-hidden>
             <Scene camera={camera} />
             {PEOPLE.map((_, i) => {
               const wrong = camera === 1 && !reid;
@@ -103,15 +103,15 @@ export function ReidDemo({ ui }: { ui: Dictionary['reid'] }) {
           aria-checked={reid}
           aria-label={ui.switch}
           onClick={() => setReid(!reid)}
-          className="flex min-h-12 items-center gap-3 rounded-full border-2 border-ink py-1 pl-2 pr-5 font-bold"
+          className="flex min-h-12 items-center gap-3 rounded-full bg-sage py-1 pl-2.5 pr-5 font-semibold"
         >
-          <span className={`flex h-7 w-12 items-center rounded-full p-1 transition-colors ${reid ? 'bg-ink' : 'bg-line'}`}>
-            <span className={`size-5 rounded-full transition-transform ${reid ? 'translate-x-5 bg-marker' : 'bg-panel'}`} />
+          <span className={`flex h-7 w-12 items-center rounded-full p-1 transition-colors ${reid ? 'bg-accent' : 'bg-soft'}`}>
+            <span className={`size-5 rounded-full transition-transform ${reid ? 'translate-x-5 bg-panel' : 'bg-panel'}`} />
           </span>
           {reid ? ui.on : ui.off}
         </button>
         <p className="min-w-0 flex-1 basis-64">
-          <span className={reid ? '' : 'font-bold text-pen'}>{reid ? ui.onCaption : ui.offCaption}</span>{' '}
+          <span className={reid ? '' : 'font-semibold text-pen'}>{reid ? ui.onCaption : ui.offCaption}</span>{' '}
           <span className="block text-base text-soft">{ui.note}</span>
         </p>
         <button
@@ -119,7 +119,7 @@ export function ReidDemo({ ui }: { ui: Dictionary['reid'] }) {
           onClick={() => setWanted(!playing)}
           aria-label={playing ? ui.pause : ui.play}
           title={playing ? ui.pause : ui.play}
-          className="grid size-12 place-items-center rounded-full border border-line hover:border-ink"
+          className="grid size-12 place-items-center rounded-full bg-sage hover:bg-marker hover:text-on-marker"
         >
           {playing ? <Pause className="size-5" aria-hidden /> : <Play className="size-5" aria-hidden />}
         </button>
@@ -153,10 +153,10 @@ function Scene({ camera }: { camera: 0 | 1 }) {
 }
 
 function Pedestrian({ person, label, wrong }: { person: (typeof PEOPLE)[number]; label: string; wrong: boolean }) {
-  const color = wrong ? 'var(--pen)' : 'var(--ink)';
+  const color = wrong ? 'var(--pen)' : 'var(--accent)';
   return (
     <>
-      <ellipse cx="0" cy="1" rx="17" ry="4" fill="#0d1442" opacity="0.18" />
+      <ellipse cx="0" cy="1" rx="17" ry="4" fill="#1a2624" opacity="0.18" />
       <g stroke={person.trousers} strokeWidth="9" strokeLinecap="round">
         <line data-leg="a" x1="0" y1="-42" x2="0" y2="-4" transform="rotate(16 0 -42)" />
         <line data-leg="b" x1="0" y1="-42" x2="0" y2="-4" transform="rotate(-16 0 -42)" />

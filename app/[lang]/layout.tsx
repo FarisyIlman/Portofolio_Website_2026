@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import '../globals.css';
 import { fontClasses } from '../fonts';
 import { Header } from '@/components/Header';
+import { TabBar } from '@/components/TabBar';
+import { Mark } from '@/components/Logo';
 import { ThemeScript } from '@/components/ThemeScript';
 import { LANGS, PROFILE, UI, isLang } from '@/data/content';
 import { SITE_URL } from '@/lib/site';
@@ -15,8 +17,8 @@ export function generateStaticParams() {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f2f5fa' },
-    { media: '(prefers-color-scheme: dark)', color: '#0d1442' },
+    { media: '(prefers-color-scheme: light)', color: '#f4f7f5' },
+    { media: '(prefers-color-scheme: dark)', color: '#101615' },
   ],
 };
 
@@ -59,8 +61,9 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
         <a href="#content" className="btn btn-solid fixed left-4 top-3 z-50 -translate-y-24 focus:translate-y-0">
           {ui.skip}
         </a>
-        <Header lang={lang} ui={ui} />
+        <Header lang={lang} ui={ui} mark={<Mark />} />
         <main id="content">{children}</main>
+        <TabBar lang={lang} ui={ui} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       </body>
     </html>

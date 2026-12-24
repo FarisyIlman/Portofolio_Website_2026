@@ -8,11 +8,13 @@
 
 **Non-goals:** CMS, blog, LLM calls. **Anti-goals:** invented results, skill levels without proof, an animation that could be mistaken for real thesis output.
 
-## Design system
-- Colour: paper `#F2F5FA`, ink `#17206B`, soft ink `#4A5388`, marker `#FFE83D`, correction pen `#D42A2A`. Dark theme uses ink navy as the page.
-- Type: Familjen Grotesk throughout, bold and tight for headings, regular for text.
-- Marker yellow always means "this is the evidence". Pen red always means "this is wrong". Neither decorates.
-- Memorable pieces: the ask box, and the two-camera Re-ID demo in the thesis project.
+## Design system (third version)
+Farisy asked for logos and images, and for interface patterns from Stockbit, Bitget and Pluang. Patterns are borrowed, their branding is not.
+- Pluang: two-tone headings, phone in front of a browser, image tiles. Bitget: filterable table, chart with ranges. Stockbit: watchlist rows with logos, bottom tab bar on phones.
+- The chart counts real entries in the experience list. No invented numbers.
+- Colour: soft charcoal or off-white with one green; muted tints behind pictures. The night landscape of Bandung closes the page.
+- Type: Plus Jakarta Sans.
+- Logos: Simple Icons (CC0) for tools, official files for PTDI and ITENAS, initials where no file was supplied.
 
 ## Structure
 - `/en`, `/id` (root redirects by browser language), `/[lang]/projects/[slug]`

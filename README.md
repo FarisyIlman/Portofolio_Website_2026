@@ -17,10 +17,12 @@ npm run build
 | Any text, project, experience or skill | `data/content.ts` (every text has an `en` and an `id` version) |
 | CV | replace `public/cv.pdf` |
 | Photo | replace `public/farisy.jpg` |
+| Company and organisation logos | put the file in `public/logos` and set `logo` on the experience in `data/content.ts` (add `logoFills: true` if the logo has a coloured background) |
+| Tool logos | `data/logos.ts` |
 | Colours and type | the variables at the top of `app/globals.css` |
 | Domain | set `NEXT_PUBLIC_SITE_URL` in the hosting settings |
 
-A new project gets its own page, a place in the ask box and links from the skills list automatically. Skills only appear when a project or experience lists them under `tech`.
+A new project gets its own page, a place in the ask box and links from the skills list automatically. A skill in `SKILL_GROUPS` needs evidence: list it under `tech` in a project, an experience, or `OTHER_WORK` (work without its own page, linked to GitHub).
 
 ## The ask box
 

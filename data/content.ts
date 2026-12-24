@@ -17,8 +17,11 @@ export const PROFILE = {
 
 /* ------------------------------------------------------------------ projects */
 
+export type Category = 'ai' | 'web' | 'hardware';
+
 export interface Project {
   slug: string;
+  category: Category;
   title: Text;
   /** Short name used in lists of evidence. */
   short: Text;
@@ -43,6 +46,7 @@ export interface Project {
 export const PROJECTS: Project[] = [
   {
     slug: 'person-reidentification',
+    category: 'ai',
     inProgress: true,
     featured: true,
     title: {
@@ -77,11 +81,12 @@ export const PROJECTS: Project[] = [
       id: 'Masih berjalan. Hasilnya akan tampil di sini setelah evaluasi selesai.',
     },
     role: { en: 'Researcher', id: 'Peneliti' },
-    tech: ['YOLOv8', 'DeepSORT', 'OSNet', 'Python'],
+    tech: ['YOLOv8', 'DeepSORT', 'OSNet', 'Python', 'TensorFlow', 'Linux'],
     keywords: 'thesis research ai deep learning computer vision camera tracking detection person re-identification reid cnn currently working now sekarang saat pelacakan pejalan pedestrian',
   },
   {
     slug: 'ft-transformer-tabular',
+    category: 'ai',
     featured: true,
     title: { en: 'A transformer for spreadsheets', id: 'Transformer untuk data tabel' },
     short: { en: 'FT-Transformer', id: 'FT-Transformer' },
@@ -119,12 +124,13 @@ export const PROJECTS: Project[] = [
       { label: 'Fitness', value: 73.2, note: { en: '2,000 samples', id: '2.000 sampel' } },
     ],
     role: { en: 'Deep Learning coursework', id: 'Tugas kuliah Deep Learning' },
-    tech: ['Python', 'PyTorch', 'Pandas', 'NumPy'],
+    tech: ['Python', 'PyTorch', 'Pandas', 'NumPy', 'TensorFlow', 'scikit-learn', 'TabNet', 'Matplotlib', 'Seaborn'],
     links: { source: 'https://github.com/FarisyIlman/Deep_Learning_with_regression_method_on_4_different_dataset' },
     keywords: 'ai deep learning machine learning transformer tabular tabel dataset model accuracy akurasi research',
   },
   {
     slug: 'ptdi-governance-module',
+    category: 'web',
     featured: true,
     title: { en: 'Governance documents for an aircraft maker', id: 'Dokumen tata kelola untuk pabrik pesawat' },
     short: { en: 'PTDI governance', id: 'Tata kelola PTDI' },
@@ -156,6 +162,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'ptdi-whistleblowing-portal',
+    category: 'web',
     title: { en: 'Whistleblowing portal', id: 'Portal pelaporan pelanggaran' },
     short: { en: 'PTDI whistleblowing', id: 'Pelaporan PTDI' },
     summary: {
@@ -183,6 +190,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'indonesian-speech-recognition',
+    category: 'ai',
     title: { en: 'Speech recognition for colour words', id: 'Pengenal suara untuk kata warna' },
     short: { en: 'Speech recognition', id: 'Pengenal suara' },
     summary: {
@@ -210,6 +218,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'mindmate-stress-chatbot',
+    category: 'ai',
     title: { en: 'MindMate, a stress check-in chatbot', id: 'MindMate, chatbot pengecek stres' },
     short: { en: 'MindMate', id: 'MindMate' },
     summary: {
@@ -230,12 +239,44 @@ export const PROJECTS: Project[] = [
     ],
     result: { en: 'The conversation runs from first question to result.', id: 'Percakapan berjalan utuh dari pertanyaan pertama sampai hasil.' },
     role: { en: 'Frontend Developer', id: 'Frontend Developer' },
-    tech: ['Python', 'JavaScript', 'Node.js', 'Flask', 'NLP'],
+    tech: ['Python', 'JavaScript', 'Node.js', 'Flask', 'Express', 'NLP', 'NLTK', 'Sastrawi'],
     links: { source: 'https://github.com/FarisyIlman/MindMate_Sistem_pakar_dan_bahasa_alamiah_' },
     keywords: 'ai nlp chatbot bayesian mental health stress stres language bahasa',
   },
   {
+    slug: 'solveria-task-scheduler',
+    category: 'ai',
+    title: { en: 'A schedule that arranges itself', id: 'Jadwal yang menyusun dirinya sendiri' },
+    short: { en: 'Solveria', id: 'Solveria' },
+    summary: {
+      en: 'A web app that takes your tasks, deadlines and free hours, then finds an order in which nothing overlaps.',
+      id: 'Aplikasi web yang menerima tugas, tenggat, dan waktu luangmu, lalu mencari urutan yang tidak saling bentrok.',
+    },
+    plain: {
+      en: 'You say how long each task takes, when it is due and when you are free. A solver then looks for start times that respect every rule at once, and leans towards finishing important tasks earlier. If no such schedule exists, it says so.',
+      id: 'Kamu mengisi lama tiap tugas, tenggatnya, dan kapan kamu luang. Solver lalu mencari waktu mulai yang memenuhi semua aturan sekaligus, dan cenderung mendahulukan tugas penting. Kalau jadwalnya tidak mungkin, aplikasi memberi tahu.',
+    },
+    problem: {
+      en: 'Every new task can break a plan made by hand, because deadlines, free hours and priorities all pull on each other.',
+      id: 'Setiap tugas baru bisa merusak rencana yang disusun manual, karena tenggat, waktu luang, dan prioritas saling memengaruhi.',
+    },
+    solution: [
+      { en: 'Built the task list and the schedule view in React.', id: 'Membangun daftar tugas dan tampilan jadwal dengan React.' },
+      { en: 'Added task status to the Express API, so finishing a task recalculates the rest of the schedule.', id: 'Menambahkan status tugas di API Express, sehingga jadwal dihitung ulang saat sebuah tugas selesai.' },
+      { en: 'Worked in a team on an app that connects React, Express and MySQL to a Python solver built with OR-Tools CP-SAT.', id: 'Bekerja dalam tim pada aplikasi yang menghubungkan React, Express, dan MySQL dengan solver Python berbasis OR-Tools CP-SAT.' },
+    ],
+    result: {
+      en: 'Finished as a project for the Artificial Intelligence course. The code is public.',
+      id: 'Selesai sebagai proyek mata kuliah Kecerdasan Buatan. Kodenya terbuka untuk umum.',
+    },
+    role: { en: 'Team of three, Artificial Intelligence course', id: 'Tim bertiga, mata kuliah Kecerdasan Buatan' },
+    tech: ['Python', 'OR-Tools', 'React', 'Node.js', 'Express', 'JavaScript', 'MySQL'],
+    links: { source: 'https://github.com/FarisyIlman/Solveria' },
+    keywords: 'ai artificial intelligence kecerdasan buatan constraint programming optimization optimisasi solver scheduling schedule jadwal penjadwalan task tugas web full-stack team',
+  },
+  {
     slug: 'wazuh-telegram-alerts',
+    category: 'hardware',
     title: { en: 'Security alerts that reach your phone', id: 'Peringatan keamanan yang sampai ke ponsel' },
     short: { en: 'Security alerts', id: 'Peringatan keamanan' },
     summary: {
@@ -262,6 +303,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'smart-home-app',
+    category: 'hardware',
     title: { en: 'Smart home app', id: 'Aplikasi smart home' },
     short: { en: 'Smart home', id: 'Smart home' },
     summary: {
@@ -283,12 +325,44 @@ export const PROJECTS: Project[] = [
     ],
     result: { en: 'Two-way control: commands go out, sensor readings come back.', id: 'Kendali dua arah: perintah terkirim, data sensor kembali.' },
     role: { en: 'Mobile and IoT coursework', id: 'Tugas kuliah Mobile dan IoT' },
-    tech: ['Flutter', 'ESP32', 'PHP', 'MySQL'],
+    tech: ['Flutter', 'ESP32', 'PHP', 'MySQL', 'Dart', 'MQTT'],
     links: { source: 'https://github.com/FarisyIlman/Mobile_IOT_SmartHome_APP' },
     keywords: 'iot mobile android hardware embedded sensor rumah',
   },
   {
+    slug: 'hydroponics-monitor',
+    category: 'hardware',
+    title: { en: 'Watching over a hydroponic garden', id: 'Memantau kebun hidroponik' },
+    short: { en: 'Hydroponics monitor', id: 'Pemantau hidroponik' },
+    summary: {
+      en: 'A web dashboard for temperature, humidity and light in a hydroponic garden, with a switch for the pump.',
+      id: 'Dasbor web untuk suhu, kelembapan, dan cahaya di kebun hidroponik, lengkap dengan tombol pompa.',
+    },
+    plain: {
+      en: 'Plants grown without soil depend on their surroundings staying right. Sensor readings travel over the internet as short messages, get stored, and turn into charts you can check from a browser.',
+      id: 'Tanaman tanpa tanah bergantung pada lingkungan yang terjaga. Data sensor dikirim lewat internet sebagai pesan singkat, disimpan, lalu menjadi grafik yang bisa dilihat dari browser.',
+    },
+    problem: {
+      en: 'Checking a garden by hand shows one moment. Seeing a change over the day needs readings that are collected and kept.',
+      id: 'Mengecek kebun secara manual hanya menunjukkan satu saat. Untuk melihat perubahan sepanjang hari, datanya harus dikumpulkan dan disimpan.',
+    },
+    solution: [
+      { en: 'Received sensor messages over MQTT and stored them in MySQL.', id: 'Menerima pesan sensor lewat MQTT dan menyimpannya di MySQL.' },
+      { en: 'Built the dashboards with PHP, Flask and Chart.js: latest values, charts, and highest, lowest and average readings.', id: 'Membangun dasbor dengan PHP, Flask, dan Chart.js: nilai terbaru, grafik, serta nilai tertinggi, terendah, dan rata-rata.' },
+      { en: 'Added buttons that send pump and buzzer commands back over MQTT.', id: 'Menambahkan tombol yang mengirim perintah pompa dan buzzer lewat MQTT.' },
+    ],
+    result: {
+      en: 'Finished as my IoT midterm. The ESP32 was simulated in Wokwi, so it has not run in a real garden.',
+      id: 'Selesai sebagai UTS IoT. ESP32-nya disimulasikan di Wokwi, jadi belum pernah dipakai di kebun sungguhan.',
+    },
+    role: { en: 'IoT coursework', id: 'Tugas kuliah IoT' },
+    tech: ['ESP32', 'MQTT', 'Flask', 'MySQL', 'PHP', 'Python', 'Chart.js', 'JavaScript', 'C++', 'Arduino'],
+    links: { source: 'https://github.com/FarisyIlman/Hidroponik' },
+    keywords: 'iot hydroponic hydroponics hidroponik garden kebun plant tanaman sensor dashboard dasbor grafik chart embedded wokwi simulation simulasi',
+  },
+  {
     slug: 'life-plan',
+    category: 'web',
     inProgress: true,
     title: { en: 'Life Plan', id: 'Life Plan' },
     short: { en: 'Life Plan', id: 'Life Plan' },
@@ -311,12 +385,13 @@ export const PROJECTS: Project[] = [
     ],
     result: { en: 'In active development.', id: 'Masih aktif dikembangkan.' },
     role: { en: 'Personal project', id: 'Proyek pribadi' },
-    tech: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Tailwind CSS'],
+    tech: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Tailwind CSS', 'React', 'NextAuth', 'Cloudinary', 'Framer Motion'],
     links: { source: 'https://github.com/FarisyIlman/Life-Plan' },
     keywords: 'web full-stack fullstack react frontend cms',
   },
   {
     slug: 'esp32-robot-chassis',
+    category: 'hardware',
     title: { en: 'Four-wheel robot', id: 'Robot empat roda' },
     short: { en: 'Robot', id: 'Robot' },
     summary: {
@@ -337,7 +412,7 @@ export const PROJECTS: Project[] = [
     ],
     result: { en: 'A chassis that drives with synchronised wheels.', id: 'Rangka robot yang melaju dengan roda selaras.' },
     role: { en: 'Embedded developer', id: 'Pengembang embedded' },
-    tech: ['ESP32', 'C++', 'L298N'],
+    tech: ['ESP32', 'C++', 'L298N', 'Arduino'],
     keywords: 'iot robot robotics hardware embedded motor arduino',
   },
 ];
@@ -348,6 +423,11 @@ export interface Experience {
   id: string;
   role: Text;
   org: string;
+  /** File in public/logos. Without one, the initials are shown. */
+  logo?: string;
+  /** The logo has its own background colour, so it covers the whole tile. */
+  logoFills?: boolean;
+  initials: string;
   /** YYYY-MM */
   start: string;
   end: string;
@@ -363,6 +443,8 @@ export const EXPERIENCES: Experience[] = [
     kind: 'work',
     role: { en: 'Full Stack Developer Intern', id: 'Full Stack Developer Intern' },
     org: 'PT Dirgantara Indonesia',
+    logo: '/logos/ptdi.png',
+    initials: 'PTDI',
     start: '2026-06',
     end: '2026-09',
     points: [
@@ -381,6 +463,8 @@ export const EXPERIENCES: Experience[] = [
     kind: 'organization',
     role: { en: 'Secretary General', id: 'Sekretaris Jenderal' },
     org: 'HMIF ITENAS',
+    logo: '/logos/hmif.png',
+    initials: 'HMIF',
     start: '2026-01',
     end: '2026-09',
     points: [
@@ -393,6 +477,9 @@ export const EXPERIENCES: Experience[] = [
     kind: 'organization',
     role: { en: 'Head of Multimedia', id: 'Kepala Divisi Multimedia' },
     org: 'NASA Space Apps Challenge Bandung',
+    logo: '/logos/space-apps.png',
+    logoFills: true,
+    initials: 'Apps',
     start: '2025-09',
     end: '2025-10',
     points: [
@@ -405,6 +492,8 @@ export const EXPERIENCES: Experience[] = [
     kind: 'organization',
     role: { en: 'Head of Human Resource Development', id: 'Kepala Divisi Pengembangan SDM' },
     org: 'HMIF ITENAS',
+    logo: '/logos/hmif.png',
+    initials: 'HMIF',
     start: '2025-01',
     end: '2025-12',
     points: [
@@ -417,6 +506,8 @@ export const EXPERIENCES: Experience[] = [
     kind: 'organization',
     role: { en: 'Head of Logistics, October Graduation', id: 'Kepala Logistik, Wisuda Oktober' },
     org: 'HMIF ITENAS',
+    logo: '/logos/hmif.png',
+    initials: 'HMIF',
     start: '2024-08',
     end: '2024-10',
     points: [
@@ -429,6 +520,7 @@ export const EXPERIENCES: Experience[] = [
     kind: 'organization',
     role: { en: 'Head Project Manager, Open Recruitment', id: 'Ketua Pelaksana, Open Recruitment' },
     org: 'Itenas no Nippon Kurabu',
+    initials: 'INKU',
     start: '2024-08',
     end: '2024-10',
     points: [
@@ -441,6 +533,8 @@ export const EXPERIENCES: Experience[] = [
     kind: 'organization',
     role: { en: 'Household Division Staff', id: 'Staf Divisi Rumah Tangga' },
     org: 'HMIF ITENAS',
+    logo: '/logos/hmif.png',
+    initials: 'HMIF',
     start: '2024-07',
     end: '2024-12',
     points: [
@@ -453,6 +547,7 @@ export const EXPERIENCES: Experience[] = [
     kind: 'organization',
     role: { en: 'Head of Logistics, Seminar', id: 'Kepala Logistik, Seminar' },
     org: 'Itenas no Nippon Kurabu',
+    initials: 'INKU',
     start: '2023-11',
     end: '2024-01',
     points: [{ en: 'Led logistics for the club’s 2024 seminar.', id: 'Memimpin logistik untuk seminar 2024.' }],
@@ -462,32 +557,77 @@ export const EXPERIENCES: Experience[] = [
 
 /* ------------------------------------------------------------------- skills */
 
-/** Names must match `tech` in a project or experience: that is where the evidence comes from. */
+/** Names must match `tech` in a project, an experience or OTHER_WORK: that is where the evidence comes from. */
 export const SKILL_GROUPS: { title: Text; skills: string[] }[] = [
   {
     title: { en: 'AI and computer vision', id: 'AI dan computer vision' },
-    skills: ['Python', 'YOLOv8', 'DeepSORT', 'OSNet', 'PyTorch', 'NLP', 'Pandas'],
+    skills: ['Python', 'YOLOv8', 'DeepSORT', 'OSNet', 'PyTorch', 'TensorFlow', 'scikit-learn', 'TabNet', 'NLP', 'NLTK', 'Sastrawi', 'SVM', 'MFCC', 'Edge TTS', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'OR-Tools'],
   },
   {
     title: { en: 'Web and data', id: 'Web dan data' },
-    skills: ['Laravel', 'Filament', 'PHP', 'Next.js', 'TypeScript', 'MySQL', 'PostgreSQL', 'Flask'],
+    skills: ['Laravel', 'Filament', 'PDF.js', 'PHP', 'Next.js', 'TypeScript', 'Tailwind CSS', 'React', 'JavaScript', 'Node.js', 'Express', 'Flask', 'MySQL', 'PostgreSQL', 'Prisma', 'NextAuth', 'Cloudinary', 'Framer Motion', 'Chart.js', 'Bootstrap'],
+  },
+  {
+    title: { en: 'Mobile', id: 'Mobile' },
+    skills: ['Flutter', 'Dart'],
   },
   {
     title: { en: 'Hardware and security', id: 'Perangkat keras dan keamanan' },
-    skills: ['ESP32', 'C++', 'Flutter', 'Wazuh', 'Linux'],
+    skills: ['ESP32', 'C++', 'Arduino', 'MQTT', 'L298N', 'Wazuh', 'Telegram API', 'Linux'],
+  },
+  {
+    title: { en: 'Tools', id: 'Alat kerja' },
+    skills: ['Git', 'GitHub', 'GitLab'],
   },
 ];
 
-export const OTHER_SKILLS = 'Java, scikit-learn, XGBoost, LightGBM, TabNet, Express, Bootstrap, Unity, Arduino, MQTT, Kali Linux, Git';
+/** Work without a page of its own here. It counts as evidence for a skill and links to the code. */
+export const OTHER_WORK: { label: Text; href: string; tech: string[] }[] = [
+  {
+    label: { en: 'Activation functions', id: 'Fungsi aktivasi' },
+    href: `${PROFILE.github}/Deep-Learning-Activation-Functions`,
+    tech: ['Python', 'TensorFlow', 'scikit-learn', 'Pandas', 'NumPy', 'Matplotlib'],
+  },
+  {
+    label: { en: 'Drifter', id: 'Drifter' },
+    href: `${PROFILE.github}/drifter`,
+    tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'React', 'Framer Motion'],
+  },
+  {
+    label: { en: 'This website', id: 'Website ini' },
+    href: `${PROFILE.github}/Portofolio_Website_2026`,
+    tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'React'],
+  },
+  {
+    label: { en: 'Advanced web midterm', id: 'UTS Web Lanjut' },
+    href: `${PROFILE.github}/utspemweblanjut`,
+    tech: ['React', 'JavaScript'],
+  },
+  {
+    label: { en: 'Web programming coursework', id: 'Tugas Pemrograman Web' },
+    href: `${PROFILE.github}/tugas-kuliah`,
+    tech: ['PHP', 'Bootstrap'],
+  },
+  {
+    label: { en: 'Basic programming coursework', id: 'Tugas Pemrograman Dasar' },
+    href: `${PROFILE.github}/pemdas_dataframe`,
+    tech: ['Pandas'],
+  },
+  {
+    label: { en: 'All my public repositories', id: 'Semua repo publikku' },
+    href: `${PROFILE.github}?tab=repositories`,
+    tech: ['Git', 'GitHub'],
+  },
+];
 
-/** Where a skill was used, most relevant first. */
+/** Where a skill was used: the internship, then projects with a page here, then code on GitHub. */
 export function evidenceFor(skill: string): { label: Text; href: string }[] {
-  const jobs = EXPERIENCES.filter((e) => e.tech?.includes(skill)).map((e) => ({
-    label: { en: 'PTDI internship', id: 'Magang PTDI' },
-    href: `#${e.id}`,
-  }));
-  const projects = PROJECTS.filter((p) => p.tech.includes(skill)).map((p) => ({ label: p.short, href: `/projects/${p.slug}` }));
-  return [...jobs, ...projects];
+  const uses = (item: { tech?: string[] }) => item.tech?.includes(skill);
+  return [
+    ...EXPERIENCES.filter(uses).map((e) => ({ label: { en: 'PTDI internship', id: 'Magang PTDI' }, href: `#${e.id}` })),
+    ...PROJECTS.filter(uses).map((p) => ({ label: p.short, href: `/projects/${p.slug}` })),
+    ...OTHER_WORK.filter(uses).map(({ label, href }) => ({ label, href })),
+  ];
 }
 
 /* -------------------------------------------------------------------- about */
@@ -537,16 +677,22 @@ export const UI = {
     nav: { projects: 'Projects', experience: 'Experience', about: 'About', skills: 'Skills', contact: 'Contact' },
     skip: 'Skip to content',
     menu: 'Menu',
+    home: 'Home',
     theme: 'Switch between light and dark',
     otherLang: 'Bahasa Indonesia',
     hero: {
-      title: 'I build AI that sees, and the software around it.',
-      intro: 'I’m Farisy Ilman, an Informatics student in Bandung working towards becoming an AI Engineer.',
+      greeting: 'Hi, I’m Farisy.',
+      title: 'I teach computers to\u00a0see.',
+      intro: 'An Informatics student in Bandung, on my way to becoming an AI Engineer.',
       cv: 'Download CV',
       projects: 'See projects',
+      tools: 'Tools I build with',
+      status: 'Aspiring AI Engineer',
+      thesis: 'Thesis', internship: 'Internship',
+      preview: 'A phone showing Farisy’s profile in front of a browser with the Life Plan project',
     },
     ask: {
-      label: 'Ask about my work',
+      label: 'Ask me something',
       placeholder: 'Have you used Laravel?',
       button: 'Ask',
       suggestions: ['What are you working on now?', 'Have you led a team?', 'Any real job experience?', 'What have you done with AI?'],
@@ -555,10 +701,10 @@ export const UI = {
       note: 'Answers are quoted from this site. Nothing is generated.',
       results: 'Answers',
     },
-    projects: { title: 'Projects', more: 'More projects', read: 'Read about', back: 'All projects', next: 'Next project' },
+    projects: { title: 'Projects', lead: 'that people can see and use.', more: 'All projects', filter: 'Filter projects', all: 'All', ai: 'AI', web: 'Web', hardware: 'Hardware and security', inProgress: 'In progress', website: 'Website', code: 'Code', read: 'Read about', back: 'All projects', next: 'Next project' },
     project: {
       problem: 'The problem', approach: 'How it works', solution: 'What I did', result: 'Where it stands', role: 'Role', tech: 'Built with', live: 'Visit the website', source: 'View the code', official: 'Thesis title',
-      accuracy: 'Test accuracy on each dataset',
+      accuracy: 'Test accuracy on each dataset', accuracyShort: 'test accuracy', lifePlanShot: 'Life Plan home page: Farisy, Through The Time',
     },
     reid: {
       on: 'Re-ID on', off: 'Re-ID off', switch: 'Person re-identification', camera: 'Camera',
@@ -567,9 +713,9 @@ export const UI = {
       note: 'An illustration of the idea, not output from my model.', pause: 'Pause', play: 'Play',
       alt: 'Three pedestrians walk through the views of two cameras. Each has a box with an identity number.',
     },
-    experience: { title: 'Experience', lead: 'One internship and three years of running things at university.', to: 'to' },
+    experience: { title: 'Experience', lead: 'One internship and three years of running things at university.', to: 'to', campus: 'At university', chart: 'Roles taken on', all: 'All', range: 'Choose a year' },
     about: { title: 'About me', education: 'Education', plans: 'What’s next', photo: 'Portrait of Farisy Ilman' },
-    skills: { title: 'Skills, with proof', lead: 'Each one links to where I used it.', other: 'I have also used' },
+    skills: { title: 'Skills', lead: 'Pick one to see where I used it.', usedIn: 'Where I used' },
     contact: {
       title: 'Hiring for an AI team? Let’s talk.',
       body: 'Email is the fastest way to reach me. I read and write in English and Indonesian.',
@@ -587,16 +733,22 @@ export const UI = {
     nav: { projects: 'Proyek', experience: 'Pengalaman', about: 'Tentang', skills: 'Keahlian', contact: 'Kontak' },
     skip: 'Langsung ke isi',
     menu: 'Menu',
+    home: 'Beranda',
     theme: 'Ganti mode terang dan gelap',
     otherLang: 'English',
     hero: {
-      title: 'Aku membuat AI yang bisa melihat, dan perangkat lunak di sekitarnya.',
-      intro: 'Aku Farisy Ilman, mahasiswa Informatika di Bandung yang sedang menuju karier sebagai AI Engineer.',
+      greeting: 'Halo, aku Farisy.',
+      title: 'Aku mengajari komputer untuk\u00a0melihat.',
+      intro: 'Mahasiswa Informatika di Bandung yang sedang menuju karier sebagai AI Engineer.',
       cv: 'Unduh CV',
       projects: 'Lihat proyek',
+      tools: 'Yang kupakai untuk membangun',
+      status: 'Calon AI Engineer',
+      thesis: 'Skripsi', internship: 'Magang',
+      preview: 'Ponsel berisi profil Farisy di depan browser yang menampilkan proyek Life Plan',
     },
     ask: {
-      label: 'Tanyakan tentang pekerjaanku',
+      label: 'Tanya aku sesuatu',
       placeholder: 'Pernah pakai Laravel?',
       button: 'Tanya',
       suggestions: ['Sekarang sedang mengerjakan apa?', 'Pernah memimpin tim?', 'Pernah magang di mana?', 'Sudah buat apa dengan AI?'],
@@ -605,10 +757,10 @@ export const UI = {
       note: 'Jawaban dikutip dari isi situs ini, bukan karangan AI.',
       results: 'Jawaban',
     },
-    projects: { title: 'Proyek', more: 'Proyek lainnya', read: 'Baca tentang', back: 'Semua proyek', next: 'Proyek berikutnya' },
+    projects: { title: 'Proyek', lead: 'yang bisa dilihat dan dipakai.', more: 'Semua proyek', filter: 'Saring proyek', all: 'Semua', ai: 'AI', web: 'Web', hardware: 'Perangkat keras dan keamanan', inProgress: 'Berjalan', website: 'Website', code: 'Kode', read: 'Baca tentang', back: 'Semua proyek', next: 'Proyek berikutnya' },
     project: {
       problem: 'Masalahnya', approach: 'Cara kerjanya', solution: 'Yang kukerjakan', result: 'Hasilnya sejauh ini', role: 'Peran', tech: 'Dibuat dengan', live: 'Kunjungi website', source: 'Lihat kode', official: 'Judul skripsi',
-      accuracy: 'Akurasi uji di tiap dataset',
+      accuracy: 'Akurasi uji di tiap dataset', accuracyShort: 'akurasi uji', lifePlanShot: 'Halaman utama Life Plan: Farisy, Through The Time',
     },
     reid: {
       on: 'Re-ID aktif', off: 'Re-ID mati', switch: 'Person re-identification', camera: 'Kamera',
@@ -617,9 +769,9 @@ export const UI = {
       note: 'Ilustrasi konsep, bukan keluaran modelku.', pause: 'Jeda', play: 'Putar',
       alt: 'Tiga pejalan kaki melintasi pandangan dua kamera. Masing-masing punya kotak dengan nomor identitas.',
     },
-    experience: { title: 'Pengalaman', lead: 'Satu magang dan tiga tahun mengurus berbagai hal di kampus.', to: 'sampai' },
+    experience: { title: 'Pengalaman', lead: 'Satu magang dan tiga tahun mengurus berbagai hal di kampus.', to: 'sampai', campus: 'Di kampus', chart: 'Peran yang dijalani', all: 'Semua', range: 'Pilih tahun' },
     about: { title: 'Tentang aku', education: 'Pendidikan', plans: 'Langkah berikutnya', photo: 'Foto Farisy Ilman' },
-    skills: { title: 'Keahlian, dengan buktinya', lead: 'Tiap keahlian terhubung ke tempat aku memakainya.', other: 'Aku juga pernah memakai' },
+    skills: { title: 'Keahlian', lead: 'Pilih satu untuk melihat di mana aku memakainya.', usedIn: 'Tempat aku memakai' },
     contact: {
       title: 'Sedang mencari orang untuk tim AI? Ayo ngobrol.',
       body: 'Email adalah cara tercepat menghubungiku. Bisa dalam bahasa Indonesia atau Inggris.',

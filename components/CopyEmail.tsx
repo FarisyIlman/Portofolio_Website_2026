@@ -17,7 +17,7 @@ export function CopyEmail({ email, ui }: { email: string; ui: Dictionary['contac
   };
 
   return (
-    <button type="button" onClick={copy} className="btn btn-line">
+    <button type="button" onClick={copy} className="btn btn-solid">
       <span aria-live="polite">{state === 'copied' ? ui.copied : state === 'failed' ? ui.copyFailed : ui.copy}</span>
     </button>
   );

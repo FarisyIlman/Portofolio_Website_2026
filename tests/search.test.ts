@@ -13,6 +13,8 @@ test('finds the right evidence in English', () => {
   assert.equal(top('What is your thesis about?'), 'person-reidentification');
   assert.equal(top('What is your GPA?'), 'education');
   assert.equal(top('Any robotics?'), 'esp32-robot-chassis');
+  assert.equal(top('Have you used OR-Tools?'), 'solveria-task-scheduler');
+  assert.equal(top('Chart.js'), 'hydroponics-monitor');
   assert.equal(top('how can I contact you'), 'contact');
 });
 
@@ -20,6 +22,8 @@ test('finds the right evidence in Indonesian', () => {
   assert.equal(top('Skripsinya tentang apa? skripsi', id), 'person-reidentification');
   assert.equal(top('Berapa IPK kamu?', id), 'education');
   assert.equal(top('Pernah magang di mana?', id), 'ptdi');
+  assert.equal(top('hidroponik', id), 'hydroponics-monitor');
+  assert.equal(top('aplikasi penjadwalan', id), 'solveria-task-scheduler');
   assert.match(top('Pernah memimpin tim?', id) ?? '', /^(hmif|inku|nasa)/);
 });
 

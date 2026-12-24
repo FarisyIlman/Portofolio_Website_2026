@@ -2,28 +2,15 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import { Moon, Sun } from 'lucide-react';
+import type { ReactNode } from 'react';
 import type { Dictionary, Lang } from '@/data/content';
 
-const SECTIONS = ['projects', 'experience', 'about', 'skills', 'contact'] as const;
+const SECTIONS = ['projects', 'experience', 'about', 'skills'] as const;
 
-export function Header({ lang, ui }: { lang: Lang; ui: Dictionary }) {
+export function Header({ lang, ui, mark }: { lang: Lang; ui: Dictionary; mark: ReactNode }) {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-  const toggleRef = useRef<HTMLButtonElement>(null);
   const other: Lang = lang === 'en' ? 'id' : 'en';
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
-      setOpen(false);
-      toggleRef.current?.focus();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
 
   const switchTheme = () => {
     const root = document.documentElement;
@@ -36,49 +23,28 @@ export function Header({ lang, ui }: { lang: Lang; ui: Dictionary }) {
     }
   };
 
-  const iconButton = 'grid size-11 place-items-center rounded-lg hover:bg-panel';
-  const links = SECTIONS.map((id) => (
-    <Link key={id} href={`/${lang}#${id}`} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2 hover:bg-panel">
-      {ui.nav[id]}
-    </Link>
-  ));
-
+  const round = 'grid size-11 place-items-center rounded-full hover:bg-sage';
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper">
-      <div className="wrap flex h-16 items-center gap-2">
-        <Link href={`/${lang}`} className="mr-auto font-display text-xl font-bold tracking-tight">
+    <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur-md">
+      <div className="wrap flex h-16 items-center gap-1">
+        <Link href={`/${lang}`} className="mr-auto flex items-center gap-2.5 whitespace-nowrap font-bold sm:text-lg tracking-tight lg:mr-6">
+          {mark}
           Farisy Ilman
         </Link>
-        <nav aria-label={ui.menu} className="hidden lg:flex">{links}</nav>
-        <Link
-          href={pathname.replace(/^\/[^/]+/, `/${other}`)}
-          hrefLang={other}
-          lang={other}
-          aria-label={ui.otherLang}
-          title={ui.otherLang}
-          className={`${iconButton} font-bold uppercase`}
-        >
+        <nav aria-label={ui.menu} className="mr-auto hidden lg:flex">
+          {SECTIONS.map((id) => (
+            <Link key={id} href={`/${lang}#${id}`} className="rounded-full px-3.5 py-2 hover:bg-sage">{ui.nav[id]}</Link>
+          ))}
+        </nav>
+        <Link href={pathname.replace(/^\/[^/]+/, `/${other}`)} hrefLang={other} lang={other} aria-label={ui.otherLang} title={ui.otherLang} className={`${round} font-semibold uppercase`}>
           {other}
         </Link>
-        <button type="button" onClick={switchTheme} aria-label={ui.theme} title={ui.theme} className={iconButton}>
+        <button type="button" onClick={switchTheme} aria-label={ui.theme} title={ui.theme} className={round}>
           <Moon className="size-5 dark:hidden" aria-hidden />
           <Sun className="hidden size-5 dark:block" aria-hidden />
         </button>
-        <button
-          ref={toggleRef}
-          type="button"
-          onClick={() => setOpen(!open)}
-          aria-label={ui.menu}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          className={`${iconButton} lg:hidden`}
-        >
-          {open ? <X className="size-6" aria-hidden /> : <Menu className="size-6" aria-hidden />}
-        </button>
+        <Link href={`/${lang}#contact`} className="btn btn-solid ml-1 !min-h-10 !px-4 sm:!px-5">{ui.nav.contact}</Link>
       </div>
-      <nav id="mobile-menu" aria-label={ui.menu} hidden={!open} className="border-t border-line lg:hidden">
-        <div className="wrap flex flex-col py-4 font-display text-2xl font-bold [&>a]:-mx-3">{links}</div>
-      </nav>
     </header>
   );
 }

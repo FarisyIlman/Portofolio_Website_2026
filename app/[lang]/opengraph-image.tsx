@@ -10,10 +10,10 @@ export default async function Image({ params }: { params: Promise<{ lang: string
   const { hero } = UI[isLang(lang) ? lang : 'en'];
   return new ImageResponse(
     (
-      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: 72, background: '#f2f5fa', color: '#17206b' }}>
-        <div style={{ fontSize: 76, lineHeight: 1.1, letterSpacing: -2, display: 'flex' }}>{hero.title}</div>
+      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: 72, backgroundImage: 'linear-gradient(#f4f7f5, #e0f0e8)', color: '#18231f' }}>
+        <div style={{ fontSize: 76, lineHeight: 1.1, letterSpacing: -2, display: 'flex' }}>{`${hero.greeting} ${hero.title}`}</div>
         <div style={{ fontSize: 36, display: 'flex' }}>
-          <span style={{ background: '#ffe83d', padding: '10px 20px', borderRadius: 10 }}>Farisy Ilman</span>
+          <span style={{ background: '#0d7650', color: '#f4f9f6', padding: '10px 20px', borderRadius: 10 }}>Farisy Ilman</span>
         </div>
       </div>
     ),

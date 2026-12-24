@@ -1,5 +1,5 @@
-import { Familjen_Grotesk } from 'next/font/google';
+import { Plus_Jakarta_Sans } from 'next/font/google';
 
-const familjen = Familjen_Grotesk({ subsets: ['latin'], variable: '--font-familjen', display: 'swap' });
+const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta', display: 'swap' });
 
-export const fontClasses = familjen.variable;
+export const fontClasses = jakarta.variable;
