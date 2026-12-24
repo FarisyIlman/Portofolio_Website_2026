@@ -11,7 +11,7 @@ export function Projects({ lang }: { lang: Lang }) {
   const ui = UI[lang].projects;
   const lead = PROJECTS[0];
   const tiles = TILES.map((slug) => PROJECTS.find((p) => p.slug === slug)).filter((p): p is Project => !!p);
-  const tag = (p: Project) => (p.inProgress ? ui.inProgress : p.links?.live ? ui.website : p.links?.source ? ui.code : null);
+  const tag = (p: Project) => (p.links?.live ? ui.website : p.inProgress ? ui.inProgress : p.links?.source ? ui.code : null);
 
   return (
     <section id="projects" className="py-20 md:py-28">

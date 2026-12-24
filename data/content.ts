@@ -383,10 +383,10 @@ export const PROJECTS: Project[] = [
       { en: 'Added an admin area with deadlines, notifications and an activity log.', id: 'Menambahkan area admin dengan tenggat, notifikasi, dan log aktivitas.' },
       { en: 'Kept new content private until I choose who can see it.', id: 'Menjaga konten baru tetap privat sampai aku memilih siapa yang bisa melihat.' },
     ],
-    result: { en: 'In active development.', id: 'Masih aktif dikembangkan.' },
+    result: { en: 'Online for anyone to explore, and still in active development.', id: 'Sudah online dan bisa dijelajahi siapa saja, sambil terus dikembangkan.' },
     role: { en: 'Personal project', id: 'Proyek pribadi' },
     tech: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Tailwind CSS', 'React', 'NextAuth', 'Cloudinary', 'Framer Motion'],
-    links: { source: 'https://github.com/FarisyIlman/Life-Plan' },
+    links: { live: 'https://life-plan-knho.vercel.app/', source: 'https://github.com/FarisyIlman/Life-Plan' },
     keywords: 'web full-stack fullstack react frontend cms',
   },
   {
