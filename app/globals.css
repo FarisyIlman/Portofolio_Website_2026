@@ -1,113 +1,127 @@
 @import "tailwindcss";
 
-@theme {
-  /* Base surfaces */
-  --color-cyber-dark: #020617;
-  --color-slate-matte: #0f172a;
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-  /* Single deliberate accent family — copper/amber, evokes circuit trace & oscilloscope,
-     not the default cyan/purple gradient. Reuses your existing warm hue instead of adding a new one. */
-  --color-trace-copper: #c2703d;
-  --color-trace-copper-dim: #7c2d12;   /* was ambition-glow */
-  --color-trace-copper-deep: #450a0a;  /* was prestige-dark */
+:root {
+  color-scheme: light;
+  --paper: #f2f5fa;
+  --panel: #ffffff;
+  --ink: #17206b;
+  --soft: #4a5388;
+  --line: #c9d1e6;
+  --marker: #ffe83d;
+  --on-marker: #17206b;
+  --pen: #c92222;
+  --scene: #dfe6f4;
+  --scene-far: #cbd5ea;
+}
 
-  /* Supporting neutral for text */
-  --color-signal-white: #f1f0ec;
-  --color-signal-muted: #8b8f99;
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0d1442;
+  --panel: #161e57;
+  --ink: #eaeeff;
+  --soft: #aeb7e3;
+  --line: #333d80;
+  --pen: #ff8f85;
+  --scene: #1d2768;
+  --scene-far: #2b367d;
+}
 
-  /* Fonts injected by next/font in layout.tsx — fallbacks kept for safety */
-  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+@theme inline {
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-marker: var(--marker);
+  --color-on-marker: var(--on-marker);
+  --color-pen: var(--pen);
+  --font-display: var(--font-familjen), system-ui, sans-serif;
+  --font-sans: var(--font-familjen), system-ui, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--color-cyber-dark);
-    color: var(--color-signal-white);
-    font-family: var(--font-display);
-    overflow-x: hidden;
+    scroll-padding-top: 4rem;
+    background: var(--paper);
+    color: var(--ink);
   }
-
   body {
-    overflow-x: hidden;
-    position: relative;
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.55;
   }
-
-  /* Prevent the fixed Navbar from covering section headings when jumping via anchor links */
-  section[id], footer[id] {
-    scroll-margin-top: 88px;
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    text-wrap: balance;
   }
-
-  /* Shared focus-visible treatment for every interactive element on the site.
-     Elements also carry focus:outline-none + focus-visible:ring-2 for the Tailwind
-     ring utility to layer on top where a per-element ring color is set inline. */
+  p { text-wrap: pretty; }
+  button { cursor: pointer; }
   :focus-visible {
-    outline: 2px solid var(--color-trace-copper);
-    outline-offset: 2px;
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
+  ::selection { background: var(--marker); color: var(--on-marker); }
+}
 
-  /* Data/technical labels, timestamps, tags — use mono deliberately, not decoratively */
-  code, .font-technical {
-    font-family: var(--font-mono);
-  }
+@layer components {
+  .wrap { width: 100%; max-width: 78rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
+  .section-title { font-size: clamp(2.25rem, 5vw, 3.75rem); }
 
-  ::-webkit-scrollbar {
-    width: 6px;
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: var(--line);
+    transition: text-decoration-color 0.15s;
   }
-  ::-webkit-scrollbar-track {
-    background: #020617;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #1e293b;
-    border-radius: 10px;
-    transition: background 0.3s ease;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-trace-copper-dim);
-  }
+  .link:hover { text-decoration-color: currentColor; }
 
-  /* Safety net for CSS-level transitions/animations. This does NOT cover
-     Framer Motion's whileInView/scroll-linked animations — those need
-     useReducedMotion() wired in per-component (see Hero.tsx, Experience.tsx). */
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 3rem; padding: 0.5rem 1.4rem;
+    border-radius: 0.6rem; border: 2px solid var(--ink);
+    font-weight: 700; transition: background 0.15s, color 0.15s;
+  }
+  .btn-solid { background: var(--ink); color: var(--paper); }
+  .btn-solid:hover { background: transparent; color: var(--ink); }
+  .btn-line:hover { background: var(--ink); color: var(--paper); }
+
+  /* The highlighter. It means one thing on this site: "this is the evidence". */
+  .marked {
+    color: var(--on-marker);
+    background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 0 / 100% 100%;
+    border-radius: 0.2em 0.45em 0.25em 0.5em;
+    padding: 0.06em 0.18em;
+    margin-inline: -0.18em;
+    animation: marker-sweep 0.9s cubic-bezier(0.6, 0, 0.3, 1) backwards;
+  }
+}
+
+@keyframes marker-sweep {
+  from { background-size: 0% 100%; color: var(--ink); }
+}
+
+/* Bars draw themselves as they scroll into view. Browsers without support show them complete. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .bar-draw {
+      transform-origin: left;
+      animation: bar-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 12%;
     }
   }
 }
+@keyframes bar-draw { from { transform: scaleX(0); } }
 
-/* Blinking caret for the Hero typing effect. Automatically respects reduced-motion
-   via the global @media (prefers-reduced-motion: reduce) override above, which
-   forces animation-duration to ~0 for every element including this one. */
-@keyframes caret-blink {
-  0%, 45% { border-color: transparent; }
-  46%, 100% { border-color: currentColor; }
-}
-.animate-caret {
-  animation: caret-blink 1s step-end infinite;
-}
-
-/* Use sparingly — one hero element, not every card */
-.glass-premium {
-  background: linear-gradient(135deg, rgba(194, 112, 61, 0.06) 0%, rgba(255, 255, 255, 0.01) 100%);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(194, 112, 61, 0.15);
-}
-
-/* Secondary surface — flatter, for repeated content (cards, list items) */
-.panel-flat {
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-/* Circuit-trace divider — use where content genuinely has a connection/flow,
-   e.g. timeline entries, pipeline steps. Not decorative on every section. */
-.trace-line {
-  background: linear-gradient(90deg, transparent, var(--color-trace-copper-dim) 20%, var(--color-trace-copper-dim) 80%, transparent);
-  height: 1px;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
 }

@@ -41,6 +41,20 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // The root layout lives in app/[lang], so unmatched URLs need app/global-not-found.tsx.
+  experimental: { globalNotFound: true },
+  async redirects() {
+    return [
+      // Browsers whose first language is Indonesian ("id", "id-ID", or the legacy "in") get /id.
+      {
+        source: '/',
+        has: [{ type: 'header', key: 'accept-language', value: '(id|in)\\b.*' }],
+        destination: '/id',
+        permanent: false,
+      },
+      { source: '/', destination: '/en', permanent: false },
+    ];
+  },
   async headers() {
     return [
       {
